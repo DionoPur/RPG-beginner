@@ -3,6 +3,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4flbx"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [node name="player" type="CharacterBody2D" unique_id=493836313]
 
@@ -11,3 +17,4 @@ shape = SubResource("RectangleShape2D_sh265")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=721690960]
 sprite_frames = SubResource("SpriteFrames_4flbx")
+animation = &"idle"
