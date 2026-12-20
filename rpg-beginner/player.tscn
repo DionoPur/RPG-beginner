@@ -3,8 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cr7onhwc8u18e" path="res://mystic_woods_free_2.2/sprites/characters/player.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://duuek1c42tqip" path="res://scripts/player.gd" id="1_onrkg"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_khis8"]
 atlas = ExtResource("1_4flbx")
 region = Rect2(0, 384, 48, 48)
@@ -415,12 +413,17 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="player" type="CharacterBody2D" unique_id=493836313]
-script = ExtResource("1_onrkg")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0juu"]
+size = Vector2(9, 16)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=215616787]
-shape = SubResource("RectangleShape2D_sh265")
+[node name="player" type="CharacterBody2D" unique_id=493836313]
+y_sort_enabled = true
+script = ExtResource("1_onrkg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=721690960]
 sprite_frames = SubResource("SpriteFrames_4flbx")
 animation = &"back_walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=717555444]
+position = Vector2(0.5, 8)
+shape = SubResource("RectangleShape2D_k0juu")
