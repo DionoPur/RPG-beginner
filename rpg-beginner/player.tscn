@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bv4fr70rac3ro"]
 
 [ext_resource type="Texture2D" uid="uid://cr7onhwc8u18e" path="res://mystic_woods_free_2.2/sprites/characters/player.png" id="1_4flbx"]
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://duuek1c42tqip" path="res://scripts/player.gd" id="1_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
 
