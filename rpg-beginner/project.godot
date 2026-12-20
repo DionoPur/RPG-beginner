@@ -19,6 +19,7 @@ config/icon="res://mystic_woods_free_2.2/icon.svg"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/stretch/scale=4.0
 
 [editor_plugins]
 
