@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b03h116ydtqg2" path="res://mystic_woods_free_2.2/sprites/tilesets/grass.png" id="2_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://bbdmrm3k00ik4" path="res://mystic_woods_free_2.2/sprites/objects/objects.png" id="3_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://bv4fr70rac3ro" path="res://player.tscn" id="4_k0juu"]
+[ext_resource type="PackedScene" uid="uid://bwmbi4svh5xhr" path="res://enemy.tscn" id="5_71j4m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e5uuo"]
 texture = ExtResource("1_nnsk1")
@@ -273,4 +274,16 @@ use_parent_material = true
 tile_map_data = PackedByteArray("AAAIAAMAAgAAAAUAAAAQAAUAAgAKAAcAAAAQAAcAAgAIAAYAAAARAAcAAgAIAAYAAAABAAYAAgAGAAcAAAAMAAAAAgAKAAcAAAAUAAkAAgAAAAUAAAAFAAEAAgAAAAAAAAARAAQAAgAAAAEAAAAPAAEAAgAAAAEAAAAXAAEAAgAAAAEAAAAXAAYAAgAAAAEAAAASAAEAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_e5uuo")
 
+[node name="Layer1" type="TileMapLayer" parent="TileMap" unique_id=1343866089]
+use_parent_material = true
+tile_set = SubResource("TileSet_e5uuo")
+
+[node name="Layer2" type="TileMapLayer" parent="TileMap" unique_id=516420910]
+use_parent_material = true
+tile_set = SubResource("TileSet_e5uuo")
+
 [node name="player" parent="." unique_id=493836313 instance=ExtResource("4_k0juu")]
+position = Vector2(11, 14)
+
+[node name="enemy" parent="." unique_id=1643058340 instance=ExtResource("5_71j4m")]
+position = Vector2(214, 72)

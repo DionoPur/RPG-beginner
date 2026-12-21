@@ -418,6 +418,7 @@ size = Vector2(9, 16)
 
 [node name="player" type="CharacterBody2D" unique_id=493836313]
 y_sort_enabled = true
+collision_layer = 3
 script = ExtResource("1_onrkg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=721690960]
