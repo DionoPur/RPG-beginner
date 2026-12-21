@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bwmbi4svh5xhr"]
 
-[ext_resource type="Script" uid="uid://cwkjjyilpbeio" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Script" uid="uid://cwkjjyilpbeio" path="res://scripts/enemy.gd" id="1_4gyqm"]
 [ext_resource type="Texture2D" uid="uid://bavj81vbq4dqd" path="res://mystic_woods_free_2.2/sprites/characters/slime.png" id="1_7k104"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4gyqm"]
@@ -93,6 +93,9 @@ height = 66.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_ar8e5"]
 radius = 5.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_4gyqm"]
+radius = 15.033297
+
 [node name="enemy" type="CharacterBody2D" unique_id=1643058340]
 script = ExtResource("1_4gyqm")
 
@@ -113,6 +116,12 @@ shape = SubResource("CapsuleShape2D_71j4m")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=166183732]
 position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_ar8e5")
+
+[node name="enemy_hitbox" type="Area2D" parent="." unique_id=273194171]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_hitbox" unique_id=107885583]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_4gyqm")
 
 [connection signal="body_entered" from="detect" to="." method="_on_detect_body_entered"]
 [connection signal="body_exited" from="detect" to="." method="_on_detect_body_exited"]
