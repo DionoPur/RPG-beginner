@@ -2,10 +2,14 @@ extends CharacterBody2D
 var speed = 30
 var player_detection = false
 var player = null
+var health = 100
+var  player_in_range =false
+var can_take_dmg=true
 
 
 
 func _physics_process(delta):
+	deal_with_dmg()
 	if player_detection:
 		position += (player.position-position)/speed
 		$AnimatedSprite2D.play("forward_hop")
@@ -22,3 +26,24 @@ func _on_detect_body_exited(body: Node2D) -> void:
 	player_detection=false
 func enemy():
 	pass
+
+
+func _on_enemy_hitbox_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		player_in_range=true
+
+func _on_enemy_hitbox_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		player_in_range=false
+func deal_with_dmg():
+	if player_in_range == true and global.player_current_attack==true: 
+		if can_take_dmg == true:
+			health-=20
+			$take_dmg_cooldown.start()
+			can_take_dmg=false
+			if health<=0:
+				self.queue_free()	
+
+
+func _on_take_dmg_cooldown_timeout() -> void:
+	can_take_dmg = true

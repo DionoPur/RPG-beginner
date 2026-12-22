@@ -3,21 +3,20 @@ var enemy_in_range=false
 var enemy_attack_cooldown=true
 var health = 100
 var player_lives = true
-
-
+var attack_in_prog=false
 const speed = 100
 var current_direction = "none"
 func _ready():
 	$AnimatedSprite2D.play("front_idle")
-
 func _physics_process(delta):
+	attack()
 	player_movement(delta)
 	enemy_attack()
 	if health<=0:
 		player_lives=false
 		health=0
+		$AnimatedSprite2D.play("death")
 		self.queue_free()
-
 func player_movement(delta):
 	if Input.is_action_pressed("ui_right"):
 		current_direction =	"right"
@@ -47,37 +46,40 @@ func player_movement(delta):
 func play_anim(movement):
 	var direction=current_direction
 	var anim =$AnimatedSprite2D
-
 	if direction=="right":
 		anim.flip_h=false
 		if movement == 1:
 			anim.play("side_walk")
 		elif movement == 0:
-			anim.play("side_idle")
+			if  attack_in_prog==false:
+				anim.play("side_idle")
 	elif direction=="left":
 		anim.flip_h=true
 		if movement == 1:
 			anim.play("side_walk")
 		elif movement == 0:
-			anim.play("side_idle")
+			if  attack_in_prog==false:
+				anim.play("side_idle")
 	elif direction=="down":
 		anim.flip_h=true
 		if movement == 1:
 			anim.play("front_walk")
 		elif movement == 0:
-			anim.play("front_idle")
+			if  attack_in_prog==false:
+				anim.play("front_idle")
 	elif direction=="up":
 		anim.flip_h=true
 		if movement == 1:
 			anim.play("back_walk")
 		elif movement == 0:
-			anim.play("back_idle")
-func _on_player_hitbox_body_exited(body: Node2D) -> void:
-	if body.has_method("enemy"):
-		enemy_in_range=false
+			if  attack_in_prog==false:
+				anim.play("back_idle")
 func _on_player_hitbox_body_entered(body: Node2D) -> void:
 	if body.has_method("enemy"):
 		enemy_in_range=true
+func _on_player_hitbox_body_exited(body: Node2D) -> void:
+	if body.has_method("enemy"):
+		enemy_in_range=false
 func enemy_attack():
 	if enemy_in_range and enemy_attack_cooldown==true:
 		health-=20
@@ -88,3 +90,26 @@ func player():
 
 func _on_attack_cooldown_timeout() -> void:
 	enemy_attack_cooldown=true
+func attack():
+	var dir =current_direction
+	if Input.is_action_just_pressed("attack"):
+		global.player_current_attack = true
+		attack_in_prog = true
+		if dir == "right":
+			$AnimatedSprite2D.flip_h=false
+			$AnimatedSprite2D.play("side_attack")
+			$deal_attack_timer.start()
+		if dir == "left":
+			$AnimatedSprite2D.flip_h=true
+			$AnimatedSprite2D.play("side_attack")
+			$deal_attack_timer.start()
+		if dir == "down":
+			$AnimatedSprite2D.play("front_attack")
+			$deal_attack_timer.start()
+		if dir == "up":
+			$AnimatedSprite2D.play("back_attack")
+			$deal_attack_timer.start()
+func _on_deal_attack_timer_timeout() -> void:
+	$deal_attack_timer.stop()
+	global.player_current_attack=false
+	attack_in_prog=false	
