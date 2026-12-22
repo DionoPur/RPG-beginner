@@ -113,3 +113,4 @@ func _on_deal_attack_timer_timeout() -> void:
 	$deal_attack_timer.stop()
 	global.player_current_attack=false
 	attack_in_prog=false	
+
