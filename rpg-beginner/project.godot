@@ -23,7 +23,6 @@ global="*uid://47age0vwo5ca"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/stretch/scale=4.0
 
 [editor_plugins]
 
