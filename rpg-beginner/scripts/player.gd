@@ -9,6 +9,7 @@ var current_direction = "none"
 func _ready():
 	$AnimatedSprite2D.play("front_idle")
 func _physics_process(delta):
+	current_camera()
 	attack()
 	player_movement(delta)
 	enemy_attack()
