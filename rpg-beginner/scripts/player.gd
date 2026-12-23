@@ -113,4 +113,11 @@ func _on_deal_attack_timer_timeout() -> void:
 	$deal_attack_timer.stop()
 	global.player_current_attack=false
 	attack_in_prog=false	
+func current_camera():
+	if global.current_scene=="world":
+		$Camerachar.enabled=true
+		$cliffside_cam.enabled=false
+	if global.current_scene=="cliffside":
+		$Camerachar.enabled=false
+		$cliffside_cam.enabled=true
 
