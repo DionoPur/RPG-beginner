@@ -18,6 +18,8 @@ func _physics_process(delta):
 		health=0
 		$AnimatedSprite2D.play("death")
 		self.queue_free()
+func _process(_delta):
+	print(get_viewport().get_camera_2d())
 func player_movement(delta):
 	if Input.is_action_pressed("ui_right"):
 		current_direction =	"right"
@@ -118,7 +120,7 @@ func current_camera():
 	if global.current_scene=="world":
 		$Camerachar.enabled=true
 		$cliffside_cam.enabled=false
-	if global.current_scene=="cliffside":
+	elif global.current_scene=="cliffside":
 		$Camerachar.enabled=false
 		$cliffside_cam.enabled=true
 
