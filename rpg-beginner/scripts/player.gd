@@ -13,6 +13,7 @@ func _physics_process(delta):
 	attack()
 	player_movement(delta)
 	enemy_attack()
+	update_health()
 	if health<=0:
 		player_lives=false
 		health=0
@@ -124,3 +125,18 @@ func current_camera():
 		$Camerachar.enabled=false
 		$cliffside_cam.enabled=true
 
+func update_health():
+	var healthbar = $healthbar
+	healthbar.value = health
+	if  health >=100:
+		healthbar.visible=false
+	else:
+		healthbar.visible=true
+
+func _on_regen_timeout() -> void:
+	if health<100:
+		health+=20
+		if health >100:
+			health=100
+		if health==0:
+			health=0

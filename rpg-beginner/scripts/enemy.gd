@@ -15,6 +15,7 @@ func _physics_process(delta):
 		$AnimatedSprite2D.play("forward_hop")
 	else:
 		$AnimatedSprite2D.play("front_idle")
+	update_health()
 
 
 func _on_detect_body_entered(body: Node2D) -> void:
@@ -47,3 +48,11 @@ func deal_with_dmg():
 
 func _on_take_dmg_cooldown_timeout() -> void:
 	can_take_dmg = true
+func update_health():
+	var healthbar = $e_health
+	healthbar.value = health
+	if  health >=100:
+		healthbar.visible=false
+	else:
+		healthbar.visible=true
+
