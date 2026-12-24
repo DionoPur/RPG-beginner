@@ -5,10 +5,11 @@ var player = null
 var health = 100
 var  player_in_range =false
 var can_take_dmg=true
-
+var dmg=20
 
 
 func _physics_process(delta):
+	just_in_case()
 	deal_with_dmg()
 	if player_detection:
 		position += (player.position-position)/speed
@@ -39,7 +40,8 @@ func _on_enemy_hitbox_body_exited(body: Node2D) -> void:
 func deal_with_dmg():
 	if player_in_range == true and global.player_current_attack==true: 
 		if can_take_dmg == true:
-			health-=20
+			health-=global.dmg
+			print(health)
 			$take_dmg_cooldown.start()
 			can_take_dmg=false
 			if health<=0:
@@ -55,4 +57,7 @@ func update_health():
 		healthbar.visible=false
 	else:
 		healthbar.visible=true
+func just_in_case():
+	if health <0:
+		health=0
 

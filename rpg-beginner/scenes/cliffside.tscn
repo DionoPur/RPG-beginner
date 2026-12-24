@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b03h116ydtqg2" path="res://mystic_woods_free_2.2/sprites/tilesets/grass.png" id="2_jaocn"]
 [ext_resource type="Texture2D" uid="uid://bbdmrm3k00ik4" path="res://mystic_woods_free_2.2/sprites/objects/objects.png" id="3_e61vg"]
 [ext_resource type="PackedScene" uid="uid://bv4fr70rac3ro" path="res://player.tscn" id="4_jaocn"]
+[ext_resource type="Texture2D" uid="uid://ddj6yqg0c73x" path="res://Hammer and anvil/anvil and axe.png" id="5_o3jk3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o3jk3"]
 texture = ExtResource("1_cvwlj")
@@ -244,14 +245,28 @@ texture = ExtResource("3_e61vg")
 11:2/size_in_atlas = Vector2i(1, 2)
 11:2/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e61vg"]
+texture = ExtResource("5_o3jk3")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_uihar"]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_o3jk3")
 sources/1 = SubResource("TileSetAtlasSource_b88vm")
 sources/2 = SubResource("TileSetAtlasSource_q1f6m")
+sources/3 = SubResource("TileSetAtlasSource_e61vg")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jaocn"]
 size = Vector2(82, 67)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o3jk3"]
+size = Vector2(38, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b88vm"]
+size = Vector2(62, 30)
 
 [node name="cliffside" type="Node2D" unique_id=650450147]
 script = ExtResource("1_e61vg")
@@ -285,6 +300,7 @@ tile_set = SubResource("TileSet_uihar")
 z_index = 2
 y_sort_enabled = true
 use_parent_material = true
+tile_map_data = PackedByteArray("AAD7//v/AwAAAAAAAAD7//z/AwAAAAEAAAD8//v/AwABAAAAAAD8//z/AwABAAEAAAA=")
 tile_set = SubResource("TileSet_uihar")
 
 [node name="player" parent="." unique_id=493836313 instance=ExtResource("4_jaocn")]
@@ -301,5 +317,18 @@ polygon = PackedVector2Array(-112, -130, -30, -130, -32, -163, 30, -161, 33, -13
 position = Vector2(8, 189.5)
 shape = SubResource("RectangleShape2D_jaocn")
 
+[node name="upgrade" type="Area2D" parent="." unique_id=727303538]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="upgrade" unique_id=82459479]
+position = Vector2(0, -33.5)
+shape = SubResource("RectangleShape2D_o3jk3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1655931160]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1648709361]
+position = Vector2(0, -149)
+shape = SubResource("RectangleShape2D_b88vm")
+
 [connection signal="body_entered" from="exit" to="." method="_on_exit_body_entered"]
 [connection signal="body_exited" from="exit" to="." method="_on_exit_body_exited"]
+[connection signal="body_entered" from="upgrade" to="." method="_on_upgrade_body_entered"]

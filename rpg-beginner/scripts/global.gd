@@ -7,6 +7,7 @@ var player_exit_cliffside_posy = 11
 var player_start_cliffside_posx = 49
 var player_start_cliffside_posy = 32
 var game_first_loadin = true
+var dmg = 20
 func finish_changing_scenes():
     if transition_scenes==true:
         transition_scenes=false

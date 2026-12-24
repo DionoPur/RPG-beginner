@@ -1,5 +1,5 @@
 extends Node2D
-
+var chi=0
 
 
 
@@ -26,3 +26,16 @@ func change_scenes():
 			global.current_scene="world"
 			global.finish_changing_scenes()
 
+
+
+
+
+	
+
+
+
+func _on_upgrade_body_entered(body: Node2D) -> void:
+	if body.has_method("player") and chi==0:
+		global.dmg=30
+		chi+=1
+		

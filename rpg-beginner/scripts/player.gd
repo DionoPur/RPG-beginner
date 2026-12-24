@@ -5,6 +5,7 @@ var health = 100
 var player_lives = true
 var attack_in_prog=false
 const speed = 100
+var dmg =20
 var current_direction = "none"
 func _ready():
 	$AnimatedSprite2D.play("front_idle")
@@ -18,9 +19,9 @@ func _physics_process(delta):
 		player_lives=false
 		health=0
 		$AnimatedSprite2D.play("death")
+		await get_tree().create_timer(0.5).timeout
 		self.queue_free()
-func _process(_delta):
-	print(get_viewport().get_camera_2d())
+
 func player_movement(delta):
 	if Input.is_action_pressed("ui_right"):
 		current_direction =	"right"
@@ -140,3 +141,11 @@ func _on_regen_timeout() -> void:
 			health=100
 		if health==0:
 			health=0
+
+
+
+
+
+func _on_upgrade_body_entered(body: Node2D) -> void:
+	dmg=30
+	
