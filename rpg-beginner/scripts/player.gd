@@ -20,7 +20,7 @@ func _physics_process(delta):
 		health=0
 		$AnimatedSprite2D.play("death")
 		await get_tree().create_timer(0.5).timeout
-		self.queue_free()
+		get_tree().change_scene_to_file("res://scenes/dead.tscn")
 
 func player_movement(delta):
 	if Input.is_action_pressed("ui_right"):
@@ -104,7 +104,7 @@ func attack():
 			$AnimatedSprite2D.flip_h=false
 			$AnimatedSprite2D.play("side_attack")
 			$deal_attack_timer.start()
-		if dir == "left":
+		elif dir == "left":
 			$AnimatedSprite2D.flip_h=true
 			$AnimatedSprite2D.play("side_attack")
 			$deal_attack_timer.start()

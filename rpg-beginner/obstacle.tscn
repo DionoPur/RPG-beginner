@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://csvsf2obmk1or"]
+
+[ext_resource type="Script" uid="uid://cs4tw641wckbe" path="res://obstacle.gd" id="1_sl1jc"]
+
+[node name="obstacle" type="CharacterBody2D" unique_id=1843844952]
+script = ExtResource("1_sl1jc")

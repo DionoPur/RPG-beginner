@@ -332,3 +332,5 @@ shape = SubResource("RectangleShape2D_b88vm")
 [connection signal="body_entered" from="exit" to="." method="_on_exit_body_entered"]
 [connection signal="body_exited" from="exit" to="." method="_on_exit_body_exited"]
 [connection signal="body_entered" from="upgrade" to="." method="_on_upgrade_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
