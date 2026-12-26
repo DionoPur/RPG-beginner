@@ -1,6 +1,7 @@
 extends CharacterBody2D
 var enemy_in_range=false
 var enemy_attack_cooldown=true
+var boss_attack_cooldown=true
 var health = 100
 var player_lives = true
 var attack_in_prog=false
@@ -8,11 +9,23 @@ const speed = 100
 var dmg =20
 var current_direction = "none"
 var obstcale_in_range=false
+var player_can_be_dmg = true
+var boss_in_range=false
+var boss_attack_timer = 0.0
+
 func _ready():
 	$AnimatedSprite2D.play("front_idle")
+	await get_tree().process_frame
+	$obs_camera.make_current()
+	print(get_viewport().get_camera_2d())
 func _physics_process(delta):
 	current_camera()
+	if boss_attack_timer > 0:
+		boss_attack_timer -= delta
+	else:
+		boss_attack_cooldown = true
 	attack()
+	boss_attack()
 	player_movement(delta)
 	enemy_attack()
 	obstcale_dmg()
@@ -82,14 +95,18 @@ func play_anim(movement):
 			if  attack_in_prog==false:
 				anim.play("back_idle")
 func _on_player_hitbox_body_entered(body: Node2D) -> void:
+	print(body.name)
 	if body.has_method("enemy"):
 		enemy_in_range=true
+	if body.has_method("boss"):
+		boss_in_range=true
 	if body.has_method("obstcale"):
 		obstcale_in_range=true
-		await get_tree().create_timer(3).timeout 
 func _on_player_hitbox_body_exited(body: Node2D) -> void:
 	if body.has_method("enemy"):
 		enemy_in_range=false
+	if body.has_method("boss"):
+		boss_in_range=false
 	if body.has_method("obstcale"):
 		obstcale_in_range=false
 func enemy_attack():
@@ -98,13 +115,15 @@ func enemy_attack():
 		enemy_attack_cooldown=false
 		$attack_cooldown.start()
 func obstcale_dmg():
-	if obstcale_in_range:
-		print("OBSTACLE DAMAGE!")
-		health -= 10
-		print("Health: ", health)
+	if obstcale_in_range and player_can_be_dmg==true:
+		health -= 25
+		player_can_be_dmg=false
+		wait()	
 func player():
 	pass
-
+func wait():
+	await get_tree().create_timer(0.5).timeout
+	player_can_be_dmg=true
 func _on_attack_cooldown_timeout() -> void:
 	enemy_attack_cooldown=true
 func attack():
@@ -134,9 +153,16 @@ func current_camera():
 	if global.current_scene=="world":
 		$Camerachar.enabled=true
 		$cliffside_cam.enabled=false
-	elif global.current_scene=="cliffside":
+		$obs_camera.enabled=false
+	if global.current_scene=="cliffside":
 		$Camerachar.enabled=false
 		$cliffside_cam.enabled=true
+		$obs_camera.enabled=false
+	if global.current_scene=="obstecale_cource":
+		$Camerachar.enabled=false
+		$cliffside_cam.enabled=false
+		$obs_camera.enabled=true
+	
 
 func update_health():
 	var healthbar = $healthbar
@@ -160,4 +186,15 @@ func _on_regen_timeout() -> void:
 
 func _on_upgrade_body_entered(body: Node2D) -> void:
 	dmg=30
+func boss_attack():
+	if boss_in_range and boss_attack_cooldown==true:
+		health-=40
+		boss_attack_cooldown=false
+		boss_attack_timer = 5.0
+func _on_player_hitbox_area_entered(area: Area2D) -> void:
+	if area.get_parent().has_method("boss"):
+		boss_in_range = true
+func _on_player_hitbox_area_exited(area: Area2D) -> void:
+	if area.get_parent().has_method("boss"):
+		boss_in_range = false
 	

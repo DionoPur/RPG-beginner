@@ -477,6 +477,13 @@ show_percentage = false
 wait_time = 5.0
 autostart = true
 
+[node name="obs_camera" type="Camera2D" parent="." unique_id=1007894570]
+zoom = Vector2(4, 4)
+limit_left = -362
+limit_top = -280
+limit_right = 345
+limit_bottom = 430
+
 [connection signal="area_entered" from="player_hitbox" to="." method="_on_player_hitbox_area_entered"]
 [connection signal="area_exited" from="player_hitbox" to="." method="_on_player_hitbox_area_exited"]
 [connection signal="body_entered" from="player_hitbox" to="." method="_on_player_hitbox_body_entered"]

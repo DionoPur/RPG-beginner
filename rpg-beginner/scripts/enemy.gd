@@ -41,7 +41,6 @@ func deal_with_dmg():
 	if player_in_range == true and global.player_current_attack==true: 
 		if can_take_dmg == true:
 			health-=global.dmg
-			print(health)
 			$take_dmg_cooldown.start()
 			can_take_dmg=false
 			if health<=0:

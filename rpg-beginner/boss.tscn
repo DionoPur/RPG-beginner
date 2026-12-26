@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b5ixh3umtenvg"]
+
+[ext_resource type="Texture2D" uid="uid://chhits13y4ttx" path="res://Foozle_2DS0019_Spire_TowerPack_3/Towers bases/PNGs/Tower 05.png" id="1_0bnu1"]
+[ext_resource type="Script" uid="uid://bdoum5gjroy2o" path="res://scripts/boss.gd" id="1_6xxrv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6xxrv"]
+radius = 112.01785
+
+[node name="boss" type="CharacterBody2D" unique_id=100085138]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_6xxrv")
+
+[node name="Tower05" type="Sprite2D" parent="." unique_id=190292444]
+position = Vector2(589.25, 114)
+scale = Vector2(1.7698413, 1.59375)
+texture = ExtResource("1_0bnu1")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1718510992]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1146236551]
+position = Vector2(588, 135)
+shape = SubResource("CircleShape2D_6xxrv")
+
+[node name="b_healthbar" type="ProgressBar" parent="." unique_id=932053008]
+modulate = Color(0.77634346, 0.08456969, 1, 1)
+offset_left = 529.0
+offset_top = 218.0
+offset_right = 760.0
+offset_bottom = 258.0
+scale = Vector2(0.5, 0.5)
+show_percentage = false
+
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
+[connection signal="body_exited" from="Area2D2" to="." method="_on_area_2d_2_body_exited"]

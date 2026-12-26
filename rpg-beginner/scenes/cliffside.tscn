@@ -293,7 +293,7 @@ tile_set = SubResource("TileSet_uihar")
 z_index = 2
 y_sort_enabled = true
 use_parent_material = true
-tile_map_data = PackedByteArray("AAD6////AgAAAAUAAAD9////AgAAAAUAAAD4//z/AgAAAAUAAAD///z/AgAAAAUAAAA=")
+tile_map_data = PackedByteArray("AAD6////AgAAAAUAAAD9////AgAAAAUAAAD4//z/AgAAAAUAAAD///z/AgAAAAUAAAD5//b/AgAAAAAAAAD+//b/AgAAAAAAAAD6/wcAAgAAAAAAAAD9/wcAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_uihar")
 
 [node name="ysort2" type="TileMapLayer" parent="map" unique_id=1678294734]
@@ -304,7 +304,7 @@ tile_map_data = PackedByteArray("AAD7//v/AwAAAAAAAAD7//z/AwAAAAEAAAD8//v/AwABAAA
 tile_set = SubResource("TileSet_uihar")
 
 [node name="player" parent="." unique_id=493836313 instance=ExtResource("4_jaocn")]
-position = Vector2(2, 116)
+position = Vector2(1, 84)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=559745978]
 
