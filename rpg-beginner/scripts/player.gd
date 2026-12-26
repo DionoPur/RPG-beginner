@@ -7,6 +7,7 @@ var attack_in_prog=false
 const speed = 100
 var dmg =20
 var current_direction = "none"
+var obstcale_in_range=false
 func _ready():
 	$AnimatedSprite2D.play("front_idle")
 func _physics_process(delta):
@@ -14,6 +15,7 @@ func _physics_process(delta):
 	attack()
 	player_movement(delta)
 	enemy_attack()
+	obstcale_dmg()
 	update_health()
 	if health<=0:
 		player_lives=false
@@ -82,14 +84,24 @@ func play_anim(movement):
 func _on_player_hitbox_body_entered(body: Node2D) -> void:
 	if body.has_method("enemy"):
 		enemy_in_range=true
+	if body.has_method("obstcale"):
+		obstcale_in_range=true
+		await get_tree().create_timer(3).timeout 
 func _on_player_hitbox_body_exited(body: Node2D) -> void:
 	if body.has_method("enemy"):
 		enemy_in_range=false
+	if body.has_method("obstcale"):
+		obstcale_in_range=false
 func enemy_attack():
 	if enemy_in_range and enemy_attack_cooldown==true:
 		health-=20
 		enemy_attack_cooldown=false
 		$attack_cooldown.start()
+func obstcale_dmg():
+	if obstcale_in_range:
+		print("OBSTACLE DAMAGE!")
+		health -= 10
+		print("Health: ", health)
 func player():
 	pass
 

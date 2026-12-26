@@ -1,6 +1,54 @@
 [gd_scene format=3 uid="uid://csvsf2obmk1or"]
 
-[ext_resource type="Script" uid="uid://cs4tw641wckbe" path="res://obstacle.gd" id="1_sl1jc"]
+[ext_resource type="Script" uid="uid://cs4tw641wckbe" path="res://scripts/obstacle.gd" id="1_sl1jc"]
+[ext_resource type="Texture2D" uid="uid://dwxtgg784rv42" path="res://Foozle_2DS0019_Spire_TowerPack_3/Towers Weapons/Tower 06/Spritesheets/Tower 06 - Level 03 - Projectile.png" id="2_aubd6"]
 
-[node name="obstacle" type="CharacterBody2D" unique_id=1843844952]
+[sub_resource type="AtlasTexture" id="AtlasTexture_aubd6"]
+atlas = ExtResource("2_aubd6")
+region = Rect2(0, 0, 37, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snuee"]
+atlas = ExtResource("2_aubd6")
+region = Rect2(0, 10, 37, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pt3h"]
+atlas = ExtResource("2_aubd6")
+region = Rect2(0, 20, 37, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdobg"]
+atlas = ExtResource("2_aubd6")
+region = Rect2(0, 30, 37, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sl1jc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aubd6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snuee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pt3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jdobg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aubd6"]
+size = Vector2(42, 18)
+
+[node name="obstcale" type="CharacterBody2D" unique_id=1843844952 groups=["obstcales"]]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_sl1jc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1319007554]
+sprite_frames = SubResource("SpriteFrames_sl1jc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1781344606]
+shape = SubResource("RectangleShape2D_aubd6")

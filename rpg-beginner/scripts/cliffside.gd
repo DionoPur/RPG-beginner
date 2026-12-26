@@ -36,6 +36,7 @@ func _on_upgrade_body_entered(body: Node2D) -> void:
 	if body.has_method("player") and chi==0:
 		global.dmg=30
 		chi+=1
+		$map/ysort2.visible=false
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
@@ -45,5 +46,3 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		global.transition_scenes=false
-
-

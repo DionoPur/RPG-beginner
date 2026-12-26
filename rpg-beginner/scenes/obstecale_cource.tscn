@@ -3,9 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://bqgxc7te3uux0" path="res://mystic_woods_free_2.2/sprites/tilesets/plains.png" id="1_bbwyp"]
 [ext_resource type="Texture2D" uid="uid://b03h116ydtqg2" path="res://mystic_woods_free_2.2/sprites/tilesets/grass.png" id="2_gr606"]
 [ext_resource type="Texture2D" uid="uid://bbdmrm3k00ik4" path="res://mystic_woods_free_2.2/sprites/objects/objects.png" id="3_a7npd"]
+[ext_resource type="Texture2D" uid="uid://dwxtgg784rv42" path="res://Foozle_2DS0019_Spire_TowerPack_3/Towers Weapons/Tower 06/Spritesheets/Tower 06 - Level 03 - Projectile.png" id="3_u3eai"]
+[ext_resource type="Texture2D" uid="uid://b6r18wb35ys0l" path="res://Foozle_2DS0019_Spire_TowerPack_3/Towers Weapons/Tower 05/Spritesheets/Tower 05 - Level 01 - Projectile.png" id="4_vcxhq"]
 [ext_resource type="Texture2D" uid="uid://ddj6yqg0c73x" path="res://Hammer and anvil/anvil and axe.png" id="4_ybh1p"]
+[ext_resource type="Texture2D" uid="uid://br2vf2hcmn1nm" path="res://Foozle_2DS0019_Spire_TowerPack_3/Towers Weapons/Tower 05/Spritesheets/Tower 05 - Level 02 - Projectile.png" id="5_bmesr"]
 [ext_resource type="Texture2D" uid="uid://chhits13y4ttx" path="res://Foozle_2DS0019_Spire_TowerPack_3/Towers bases/PNGs/Tower 05.png" id="5_ybh1p"]
+[ext_resource type="Texture2D" uid="uid://bkmlium5duewt" path="res://Foozle_2DS0019_Spire_TowerPack_3/Towers Weapons/Tower 06/Spritesheets/Tower 06 - Weapon - Impact.png" id="6_h1d5s"]
+[ext_resource type="Texture2D" uid="uid://dvlr6e5ok3roh" path="res://Foozle_2DS0019_Spire_TowerPack_3/Towers Weapons/Tower 06/Spritesheets/Tower 06 - Level 01 - Weapon.png" id="7_8suto"]
 [ext_resource type="Texture2D" uid="uid://dpb6jedhta5jh" path="res://Foozle_2DS0019_Spire_TowerPack_3/Towers bases/PNGs/Tower 06.png" id="7_v7aj2"]
+[ext_resource type="Texture2D" uid="uid://beeypq4w818vv" path="res://Foozle_2DS0019_Spire_TowerPack_3/Towers Weapons/Tower 06/Spritesheets/Tower 06 - Level 02 - Projectile.png" id="12_3yuwh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vsjix"]
 texture = ExtResource("1_bbwyp")
@@ -55,6 +61,209 @@ texture = ExtResource("1_bbwyp")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v7aj2"]
 texture = ExtResource("2_gr606")
 0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2s5mr"]
+texture = ExtResource("3_u3eai")
+texture_region_size = Vector2i(10, 18)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_70h2h"]
+texture = ExtResource("4_vcxhq")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+18:0/0 = 0
+19:0/0 = 0
+20:0/0 = 0
+21:0/0 = 0
+22:0/0 = 0
+23:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+19:1/0 = 0
+20:1/0 = 0
+21:1/0 = 0
+22:1/0 = 0
+23:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dn0c2"]
+texture = ExtResource("5_bmesr")
+2:0/0 = 0
+3:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+17:0/0 = 0
+42:0/0 = 0
+46:0/0 = 0
+47:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+21:1/0 = 0
+22:1/0 = 0
+25:1/0 = 0
+26:1/0 = 0
+29:1/0 = 0
+30:1/0 = 0
+33:1/0 = 0
+34:1/0 = 0
+37:1/0 = 0
+38:1/0 = 0
+41:1/0 = 0
+42:1/0 = 0
+43:1/0 = 0
+45:1/0 = 0
+46:1/0 = 0
+47:1/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+21:2/0 = 0
+22:2/0 = 0
+23:2/0 = 0
+25:2/0 = 0
+26:2/0 = 0
+27:2/0 = 0
+29:2/0 = 0
+30:2/0 = 0
+31:2/0 = 0
+32:2/0 = 0
+33:2/0 = 0
+34:2/0 = 0
+36:2/0 = 0
+37:2/0 = 0
+38:2/0 = 0
+40:2/0 = 0
+41:2/0 = 0
+42:2/0 = 0
+45:2/0 = 0
+46:2/0 = 0
+22:3/0 = 0
+23:3/0 = 0
+26:3/0 = 0
+27:3/0 = 0
+30:3/0 = 0
+32:3/0 = 0
+33:3/0 = 0
+36:3/0 = 0
+37:3/0 = 0
+41:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5k6an"]
+texture = ExtResource("6_h1d5s")
+1:1/0 = 0
+2:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y7112"]
+texture = ExtResource("3_u3eai")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n2800"]
+texture = ExtResource("7_8suto")
+1:0/0 = 0
+2:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+21:1/0 = 0
+22:1/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+21:2/0 = 0
+22:2/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1wexn"]
 texture = ExtResource("3_a7npd")
@@ -537,6 +746,13 @@ texture = ExtResource("7_v7aj2")
 10:7/0 = 0
 11:7/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tnkcu"]
+texture = ExtResource("12_3yuwh")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_u3eai"]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_vsjix")
@@ -546,6 +762,13 @@ sources/3 = SubResource("TileSetAtlasSource_n2ocj")
 sources/4 = SubResource("TileSetAtlasSource_bbwyp")
 sources/7 = SubResource("TileSetAtlasSource_sl1jc")
 sources/8 = SubResource("TileSetAtlasSource_aubd6")
+sources/9 = SubResource("TileSetAtlasSource_tnkcu")
+sources/10 = SubResource("TileSetAtlasSource_2s5mr")
+sources/11 = SubResource("TileSetAtlasSource_70h2h")
+sources/12 = SubResource("TileSetAtlasSource_dn0c2")
+sources/13 = SubResource("TileSetAtlasSource_5k6an")
+sources/14 = SubResource("TileSetAtlasSource_y7112")
+sources/15 = SubResource("TileSetAtlasSource_n2800")
 
 [node name="obstecale_cource" type="Node2D" unique_id=1879332091]
 
