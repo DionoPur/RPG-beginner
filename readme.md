@@ -14,10 +14,11 @@ Getting started:
 No AI used!
 Codding and building: Me
 Art:
-  Mystic Woods by Game Endeavour
-  Spire - Tower Pack 3 by Foozle
-  anvil and hammer by The Frog Dude
-  
-
-
+  Mystic Woods by Game Endeavour,
+  Spire - Tower Pack 3 by Foozle,
+  anvil and hammer by The Frog Dude.
+<img width="1394" height="768" alt="Screenshot 2026-12-25 204418" src="https://github.com/user-attachments/assets/3ddb6c00-7a15-4782-b442-b88ceedb1e80" />
+<img width="1152" height="638" alt="Screenshot 2026-12-24 192851" src="https://github.com/user-attachments/assets/67a8e833-c71d-49ab-99b1-314ef3a59764" />
+<img width="1147" height="645" alt="Screenshot 2026-12-21 011749" src="https://github.com/user-attachments/assets/ab81d442-88d8-4ca1-be29-dd7063babf92" />
+<img width="201" height="158" alt="fight" src="https://github.com/user-attachments/assets/33b6d548-2c4a-4980-a772-fd09e087ad5c" />
 Demo URL:[Play my game on itch.io](https://dionodominion.itch.io/rpg-beginner)
